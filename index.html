@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios en JavaScript</title>
+    <style>
+        .sec { display: none; margin-top: 20px; }
+        input { display: block; margin: 5px 0; }
+        button { margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<h1>Ejercicios en JavaScript</h1>
+
+<select id="menu" onchange="mostrarSeccion()">
+    <option value="">Selecciona un ejercicio</option>
+
+    <option value="mag">Brillo estelar</option>
+    <option value="dist">Distancias planetas</option>
+    <option value="crat">Cráteres lunares</option>
+    <option value="body">Cuerpo celeste</option>
+    <option value="lux">Nivel de luz</option>
+
+    <option value="aqi">Calidad del aire</option>
+    <option value="ruido">Ruido ambiental</option>
+    <option value="fuego">Focos de calor</option>
+    <option value="residuos">Tipo de residuo</option>
+    <option value="rio">Nivel del río</option>
+
+    <option value="presion">Presión arterial</option>
+    <option value="tempPac">Temperatura pacientes</option>
+    <option value="fiebre">Pacientes con fiebre</option>
+    <option value="triage">TRIAGE</option>
+    <option value="spo2">Saturación SpO2</option>
+</select>
+
+<div id="contenido">
+<section id="mag" class="sec">
+    <h2>Brillo estelar</h2>
+    <input id="inputMag" type="number" placeholder="Magnitud">
+    <button onclick="brillo()">Clasificar</button>
+    <p id="resMag"></p>
+</section>
+
+<section id="dist" class="sec">
+    <h2>Distancias planetas</h2>
+    <input id="cantPlan" type="number" placeholder="Cantidad">
+    <input id="listaPlan" type="text" placeholder="Ej: 10,20,30">
+    <button onclick="promPlan()">Calcular</button>
+    <p id="resPlan"></p>
+</section>
+
+<section id="crat" class="sec">
+    <h2>Cráteres lunares</h2>
+    <input id="listaCrat" type="text" placeholder="Ej: 20,50,0">
+    <button onclick="crateres()">Contar</button>
+    <p id="resCrat"></p>
+</section>
+
+<section id="body" class="sec">
+    <h2>Cuerpo celeste</h2>
+    <input id="codCuerpo" type="number" placeholder="Código 1-5">
+    <button onclick="cuerpo()">Identificar</button>
+    <p id="resCuerpo"></p>
+</section>
+
+<section id="lux" class="sec">
+    <h2>Nivel de luz</h2>
+    <button onclick="lux()">Registrar luz</button>
+    <p id="resLux"></p>
+</section>
+<section id="aqi" class="sec">
+    <h2>Calidad del aire</h2>
+    <input id="inputAQI" type="number" placeholder="AQI">
+    <button onclick="calidadAire()">Clasificar</button>
+    <p id="resAire"></p>
+</section>
+
+<section id="ruido" class="sec">
+    <h2>Ruido ambiental</h2>
+    <input id="cantRuido" type="number" placeholder="Cantidad de valores">
+    <input id="listaRuido" type="text" placeholder="Ej: 10,20,30">
+    <button onclick="promRuido()">Promedio</button>
+    <p id="resRuido"></p>
+</section>
+
+<section id="fuego" class="sec">
+    <h2>Focos de calor</h2>
+    <input id="listaTemp" type="text" placeholder="Ej: 50,44,0">
+    <button onclick="contarCalor()">Contar</button>
+    <p id="resCalor"></p>
+</section>
+
+<section id="residuos" class="sec">
+    <h2>Tipo de residuo</h2>
+    <input id="codRes" type="number" placeholder="Código 1-4">
+    <button onclick="tipoResiduo()">Clasificar</button>
+    <p id="resResiduo"></p>
+</section>
+
+<section id="rio" class="sec">
+    <h2>Nivel del río</h2>
+    <input id="listaRio" type="text" placeholder="Ej: 1,4,3,5">
+    <button onclick="nivelRio()">Calcular</button>
+    <p id="resRio"></p>
+</section>
+
+<!-- ===== SALUD ===== -->
+
+<section id="presion" class="sec">
+    <h2>Presión arterial</h2>
+    <input id="sis" type="number" placeholder="Sistólica">
+    <input id="dia" type="number" placeholder="Diastólica">
+    <button onclick="presion()">Clasificar</button>
+    <p id="resPresion"></p>
+</section>
+
+<section id="tempPac" class="sec">
+    <h2>Temperatura pacientes</h2>
+    <input id="cantTemp" type="number" placeholder="Cantidad">
+    <input id="listaTemp2" type="text" placeholder="Ej: 36,38,37">
+    <button onclick="promTemp()">Calcular</button>
+    <p id="resTemp"></p>
+</section>
+
+<section id="fiebre" class="sec">
+    <h2>Pacientes con fiebre</h2>
+    <input id="listaFiebre" type="text" placeholder="Ej: 37,40,0">
+    <button onclick="contarFiebre()">Contar</button>
+    <p id="resFiebre"></p>
+</section>
+
+<section id="triage" class="sec">
+    <h2>TRIAGE</h2>
+    <input id="codTriage" type="number" placeholder="Código 1-4">
+    <button onclick="triage()">Clasificar</button>
+    <p id="resTriage"></p>
+</section>
+
+<section id="spo2" class="sec">
+    <h2>Saturación SpO2</h2>
+    <button onclick="spo2()">Registrar SpO2</button>
+    <p id="resSpo2"></p>
+</section>
+
+</div>
+
+<script>
+function mostrarSeccion(){
+    let valor = document.getElementById("menu").value;
+    let secciones = document.querySelectorAll(".sec");
+    secciones.forEach(s => s.style.display = "none");
+
+    if(valor !== "") document.getElementById(valor).style.display = "block";
+}
+</script>
+
+<script src="h.js"></script>
+
+</body>
+</html>
